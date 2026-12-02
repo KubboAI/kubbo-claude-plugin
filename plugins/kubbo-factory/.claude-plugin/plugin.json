@@ -1,0 +1,26 @@
+{
+  "name": "kubbo-factory",
+  "version": "0.1.0",
+  "description": "Work your Kubbo software factory's tasks from your own Claude Code: take a task, plan it, wait for the plan's approval in Kubbo, implement it on its branch and open the PR. Uses your Claude login and your git; Kubbo never sees them.",
+  "author": {
+    "name": "Kubbo Software, Inc."
+  },
+  "homepage": "https://kubbo.ink",
+  "license": "MIT",
+  "userConfig": {
+    "api_token": {
+      "type": "string",
+      "title": "Kubbo token",
+      "description": "Your personal factory token, from Kubbo: Settings > Code > Connected Claude Codes.",
+      "sensitive": true,
+      "required": true
+    },
+    "api_url": {
+      "type": "string",
+      "title": "Kubbo API URL",
+      "description": "Leave as is unless your organization runs Kubbo elsewhere.",
+      "default": "https://api.kubbo.angelkurten.com"
+    }
+  },
+  "privacyPolicyUrl": "https://kubbo.ink/privacidad/"
+}

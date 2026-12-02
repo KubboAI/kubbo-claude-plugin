@@ -1,0 +1,12 @@
+{
+  "name": "kubbo",
+  "owner": { "name": "Kubbo Software, Inc." },
+  "description": "Kubbo's plugins for Claude Code.",
+  "plugins": [
+    {
+      "name": "kubbo-factory",
+      "source": "./plugins/kubbo-factory",
+      "description": "Work your Kubbo software factory's tasks from your own Claude Code: plan, approval, PR."
+    }
+  ]
+}

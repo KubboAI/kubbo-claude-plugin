@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "kubbo": {
+      "type": "http",
+      "url": "${user_config.api_url}/factory/mcp",
+      "headers": { "Authorization": "Bearer ${user_config.api_token}" }
+    }
+  }
+}
