@@ -17,7 +17,8 @@ either.
    /plugin install kubbo-factory@kubbo
    ```
 
-   Claude Code asks for your Kubbo token and keeps it in your system's secure store.
+   Claude Code asks for your Kubbo token and keeps it in your system's secure store. If it does not ask, run
+   `/plugin configure kubbo-factory@kubbo`.
 3. Type `/kubbo-factory` to take the next task.
 
 ### How a task goes
