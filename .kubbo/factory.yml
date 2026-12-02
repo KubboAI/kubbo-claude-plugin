@@ -1,0 +1,14 @@
+version: 1
+stack: [claude-code-plugin, javascript, json]
+setup: []  # nothing to install: plain JSON, Markdown and one Node script with no dependencies
+test:
+  - for f in .claude-plugin/marketplace.json plugins/*/.claude-plugin/plugin.json plugins/*/.mcp.json plugins/*/hooks/hooks.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
+  - node --check plugins/kubbo-factory/hooks/trace.mjs
+lint: []  # no linter configured
+build: []  # nothing to build: Claude Code installs the plugin from the repo as is
+egress: []
+secrets: []
+preview: none
+notes:
+  - Installed with /plugin marketplace add KubboAI/kubbo-claude-plugin, then /plugin install kubbo-factory@kubbo.
+  - Bump the version in plugin.json when the plugin changes, so installs update.
