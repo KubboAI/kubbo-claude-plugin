@@ -33,6 +33,16 @@ either.
 
 Your Claude Code never merges, never deploys and never pushes anywhere but the task's branch.
 
+### Troubleshooting
+
+- **`/kubbo-factory` says there is nothing to do.** In Kubbo (**Settings → Code**), check that the repo is set to
+  *A person's Claude Code*, that your token includes that repo, and that the Linear project linked to the repo has a
+  task with the `agent-ready` label. Click **Read the tasks again**: if Kubbo flags a problem on the task, it says what
+  is missing.
+- **Kubbo's MCP server answers 401.** The token was revoked or pasted wrong. Set it again with
+  `/plugin configure kubbo-factory@kubbo`, then run `/reload-plugins`.
+- **The `mcp__plugin_kubbo-factory_kubbo__*` tools do not show up.** Run `/reload-plugins`, or restart Claude Code.
+
 ### What it sends to Kubbo
 
 - The tools it calls on Kubbo's MCP server (`next_task`, `request_plan_approval`, `open_pr`, `report_failure`).
