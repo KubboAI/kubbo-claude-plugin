@@ -33,6 +33,11 @@ either.
 
 Your Claude Code never merges, never deploys and never pushes anywhere but the task's branch.
 
+Each Claude Code session works its own task: one token works up to 3 tasks at once, one per session, and
+`/kubbo-factory` resumes the session's own task. To pick up the task of a session you closed, name it:
+`/kubbo-factory TOC-5` moves it to this session. Since 0.3.0 the plugin sends the session's id with `next_task`, which
+needs Kubbo's server with KUB-391; an older server ignores it and keeps one task per token.
+
 ### Troubleshooting
 
 - **`/kubbo-factory` says there is nothing to do.** In Kubbo (**Settings → Code**), check that the repo is set to
@@ -45,7 +50,8 @@ Your Claude Code never merges, never deploys and never pushes anywhere but the t
 
 ### What it sends to Kubbo
 
-- The tools it calls on Kubbo's MCP server (`next_task`, `request_plan_approval`, `open_pr`, `report_failure`).
+- The tools it calls on Kubbo's MCP server (`next_task`, `request_plan_approval`, `open_pr`, `report_failure`), and
+  with `next_task` the id of the Claude Code session asking.
 - While it works a task, a short trace of each tool it uses (tool name, and the first 400 characters of its input and
   output), so the person who approves sees how the work was done. Kubbo keeps it only for the session that took the
   task, and drops it otherwise. Secrets Kubbo knows are scrubbed.

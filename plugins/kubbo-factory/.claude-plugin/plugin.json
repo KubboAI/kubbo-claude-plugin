@@ -1,6 +1,6 @@
 {
   "name": "kubbo-factory",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Work your Kubbo software factory's tasks from your own Claude Code: take a task, plan it, wait for the plan's approval in Kubbo, implement it on its branch and open the PR. Uses your Claude login and your git; Kubbo never sees them.",
   "author": {
     "name": "Kubbo Software, Inc."
